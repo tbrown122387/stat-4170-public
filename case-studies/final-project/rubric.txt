@@ -32,12 +32,18 @@ HOW TO USE THIS RUBRIC
 - This is a project about a genuine difficulty. A negative or mixed result,
   honestly reported, is NOT penalized anywhere in this rubric relative to a
   positive one — see 3d and A8. Penalize spin, not disappointing results.
+- Gradescope splits the same 100 points into three buckets that don't match
+  this rubric's five sections: Written Report = 50 pts, Code = 35 pts,
+  Presentation = 15 pts. Every line item below is tagged [REPORT], [CODE], or
+  [PRESENTATION] so a grader can enter earned points into the right Gradescope
+  bucket. The tags don't change any point value in this rubric; see the
+  GRADESCOPE BUCKET MAPPING block before the Score Summary for the totals.
 
 ================================================================================
 PART A -- PRESENTATION & REPRODUCIBILITY  (cross-cutting; deductions, max -15)
 ================================================================================
 
-A1. CODE RUNS TOP-TO-BOTTOM WITHOUT ERROR
+A1. CODE RUNS TOP-TO-BOTTOM WITHOUT ERROR [CODE]
     - Clean run, no errors: no deduction.
     - Runs with harmless warnings only (deprecation notices, solver
       convergence chatter that does not change results): no deduction.
@@ -50,7 +56,7 @@ A1. CODE RUNS TOP-TO-BOTTOM WITHOUT ERROR
       any reported number): not accepted for full credit; see syllabus
       format/late policy.
 
-A2. SELF-CONTAINED AND REPRODUCIBLE
+A2. SELF-CONTAINED AND REPRODUCIBLE [CODE]
     - Data is obtained programmatically (via a documented API/download call or
       a cached file shipped with the submission) and a grader with a clean
       environment can reproduce every reported number: no deduction.
@@ -62,7 +68,7 @@ A2. SELF-CONTAINED AND REPRODUCIBLE
       random initialization): -2 if missing AND results are visibly
       seed-sensitive.
 
-A3. SECTION HEADINGS AND NAVIGATION
+A3. SECTION HEADINGS AND NAVIGATION [REPORT]
     - The report has a clear structure that makes it obvious where the
       problem statement, baseline, method, and evaluation each live, in that
       logical order: no deduction.
@@ -71,7 +77,7 @@ A3. SECTION HEADINGS AND NAVIGATION
     - No real structure; grader has to hunt for where each piece of the
       argument lives: -6.
 
-A4. FIGURES
+A4. FIGURES [REPORT]
     - All plots render and are present in the final report: no deduction.
     - Titles, axis labels, and legends (wherever more than one series or
       variant is shown) are present on every figure: up to -5 total, scaled to
@@ -79,13 +85,13 @@ A4. FIGURES
     - Figures illegible (too small, overlapping, default styling that hides
       the point being made): -2.
 
-A5. WRITTEN INTERPRETATION QUALITY
+A5. WRITTEN INTERPRETATION QUALITY [REPORT]
     - Prose actually answers what the student set out to show, cites specific
       numbers and figures, and is in the student's own words: no deduction.
     - Interpretation is vague, generic, or just restates the setup without
       engaging the results: up to -5 across the whole report.
 
-A6. CONSISTENT CONVENTIONS AND A FIXED, APPLES-TO-APPLES EVALUATION WINDOW
+A6. CONSISTENT CONVENTIONS AND A FIXED, APPLES-TO-APPLES EVALUATION WINDOW [CODE]
     - Units, sign conventions, and cost/friction assumptions are each stated
       explicitly once and held consistent everywhere; the baseline and the
       student's new method are evaluated over the identical data window and
@@ -94,7 +100,7 @@ A6. CONSISTENT CONVENTIONS AND A FIXED, APPLES-TO-APPLES EVALUATION WINDOW
       silently evaluated on different data/windows/assumptions: -3 here (plus
       any Section 3 correctness loss), and flagged per A8.
 
-A7. CODE HYGIENE
+A7. CODE HYGIENE [CODE]
     - Reasonably organized; repeated logic is factored into functions; no dead
       cells/scripts that error; the student's new method is built as an
       actual extension of (or a clean alternative to) the original case
@@ -126,7 +132,7 @@ MAXIMUM TOTAL PART A DEDUCTION: -15 (A1 hard caps apply on top of this).
 SECTION 1 -- PROBLEM SELECTION AND FRAMING   (15 points)
 ================================================================================
 
-1a. Names the specific open problem being attacked ....................... 4
+1a. Names the specific open problem being attacked ....................... 4  [REPORT]
     Full: report states, in the first page, which of the four named open
           problems (or a pre-approved alternative) is being attacked, and
           restates precisely what the difficulty is in the student's own
@@ -134,7 +140,7 @@ SECTION 1 -- PROBLEM SELECTION AND FRAMING   (15 points)
     Partial: topic is named but the specific difficulty (as opposed to the
              case study's topic generally) is not clearly stated (2).
 
-1b. Explicit, well-defined baseline ....................................... 4
+1b. Explicit, well-defined baseline ....................................... 4  [REPORT]
     Full: the comparison point for the whole project is named up front and is
           the relevant case study's own original approach (sample-mean mu,
           the undefended carry basket, the zero-friction/driftless AS policy,
@@ -145,7 +151,7 @@ SECTION 1 -- PROBLEM SELECTION AND FRAMING   (15 points)
     None: no baseline identified at all; "improvement" asserted with nothing
           to improve on (0).
 
-1c. Hypothesis / mechanism for why the method should help ................ 4
+1c. Hypothesis / mechanism for why the method should help ................ 4  [REPORT]
     Full: report states, before showing results, a specific mechanical reason
           the chosen method should address the stated difficulty (e.g. "a
           regime overlay should reduce drawdown because it cuts exposure
@@ -154,7 +160,7 @@ SECTION 1 -- PROBLEM SELECTION AND FRAMING   (15 points)
     Partial: a method is chosen with no stated mechanism connecting it to the
              specific difficulty (2).
 
-1d. Appropriate scope (not a cosmetic extension) .......................... 3
+1d. Appropriate scope (not a cosmetic extension) .......................... 3  [REPORT]
     Full: the project is a focused attack on the stated difficulty, matching
           the prompt's "Acceptable" bar -- a genuinely different estimator,
           overlay, policy, or pricing model, not the original case study
@@ -168,7 +174,7 @@ SECTION 1 -- PROBLEM SELECTION AND FRAMING   (15 points)
 SECTION 2 -- DATA AND METHODOLOGY   (25 points)
 ================================================================================
 
-2a. Data pipeline ......................................................... 5
+2a. Data pipeline ......................................................... 5  [CODE]
     Full: data (reused from the case study, or newly pulled) is obtained and
           cached with the same rigor CS 1-4 required: programmatic
           acquisition, a documented caching/invalidation scheme, a portable
@@ -176,7 +182,7 @@ SECTION 2 -- DATA AND METHODOLOGY   (25 points)
     Partial: data pipeline works but cache invalidation or portability is
              undocumented or broken (2.5).
 
-2b. Correct implementation of the chosen method ........................... 10
+2b. Correct implementation of the chosen method ........................... 10  [CODE]
     Full: the method is implemented in a way that matches its own stated
           mathematics/statistics (e.g., a Bayesian approach has specified and
           justified priors; a shrinkage estimator states its target and
@@ -189,7 +195,7 @@ SECTION 2 -- DATA AND METHODOLOGY   (25 points)
              implemented in a way that doesn't actually match its own
              standard formulation (3).
 
-2c. No leakage; correct in-sample/out-of-sample discipline ................ 5
+2c. No leakage; correct in-sample/out-of-sample discipline ................ 5  [CODE]
     Full: whatever the new method estimates, calibrates, or fits is fit only
           on information available at that point in (simulated or real) time;
           the same discipline is enforced for both the baseline and the new
@@ -198,7 +204,7 @@ SECTION 2 -- DATA AND METHODOLOGY   (25 points)
     None: leakage drives the headline result and is not acknowledged (0), and
           flagged per A8.
 
-2d. Assumptions and limitations stated .................................... 5
+2d. Assumptions and limitations stated .................................... 5  [REPORT]
     Full: the report explicitly states what the new method assumes that the
           original case study's method did not (or vice versa), and what
           would have to be true for the method's advantage to hold up outside
@@ -210,7 +216,7 @@ SECTION 2 -- DATA AND METHODOLOGY   (25 points)
 SECTION 3 -- EVALUATION AGAINST THE BASELINE   (30 points)
 ================================================================================
 
-3a. Baseline faithfully reproduced ......................................... 5
+3a. Baseline faithfully reproduced ......................................... 5  [CODE]
     Full: the Section 1b baseline is actually run (not quoted from memory or
           from the original case study's writeup) on the same data window
           used to evaluate the new method, and its results are reported in
@@ -219,7 +225,7 @@ SECTION 3 -- EVALUATION AGAINST THE BASELINE   (30 points)
              different data window instead of being re-run on the project's
              own window (2.5), and flagged per A6.
 
-3b. Apples-to-apples comparison ............................................ 8
+3b. Apples-to-apples comparison ............................................ 8  [REPORT]
     Full: baseline and new method are compared on identical data, identical
           cost/friction assumptions, and identical evaluation metrics; any
           difference in setup between the two is explicitly justified rather
@@ -230,7 +236,7 @@ SECTION 3 -- EVALUATION AGAINST THE BASELINE   (30 points)
     None: baseline and method are compared on visibly different data or
           assumptions with no acknowledgment (0-2), and flagged per A8.
 
-3c. Statistical rigor of the comparison .................................... 10
+3c. Statistical rigor of the comparison .................................... 10  [CODE]
     Full: the verdict rests on more than a single point estimate from a
           single run -- uncertainty is quantified via at least one of:
           multiple seeds/replicates, a bootstrap or resampling scheme, out-of-
@@ -242,7 +248,7 @@ SECTION 3 -- EVALUATION AGAINST THE BASELINE   (30 points)
     None: the entire verdict rests on one run with one number and no
           uncertainty quantification at all (0-2), and flagged per A8.
 
-3d. Honest verdict and tradeoff ............................................. 7
+3d. Honest verdict and tradeoff ............................................. 7  [REPORT]
     Full: the report states plainly whether the method helped, by
           approximately how much (in the units relevant to the chosen
           problem -- Sharpe, drawdown, hedging P&L variance, pricing error),
@@ -260,7 +266,7 @@ SECTION 3 -- EVALUATION AGAINST THE BASELINE   (30 points)
 SECTION 4 -- INTERPRETATION AND STAKEHOLDER RECOMMENDATION   (15 points)
 ================================================================================
 
-4a. Specific, evidence-referenced interpretation ........................... 8
+4a. Specific, evidence-referenced interpretation ........................... 8  [REPORT]
     Full: at least one paragraph per major result that cites the actual
           numbers and figures produced (not restated from the method
           description), explaining what they mean for the stated open
@@ -268,7 +274,7 @@ SECTION 4 -- INTERPRETATION AND STAKEHOLDER RECOMMENDATION   (15 points)
     Partial: interpretation present but generic, or disconnected from the
              specific figures/numbers it should be citing (4).
 
-4b. Stakeholder-facing recommendation ....................................... 7
+4b. Stakeholder-facing recommendation ....................................... 7  [REPORT]
     Full: 3-5 sentences addressed to the same stakeholder the chosen case
           study was written for (PM for CS 1/2, head trader for CS 3, desk
           head for CS 4), grounded in the Section 3 results, stating whether
@@ -281,7 +287,7 @@ SECTION 4 -- INTERPRETATION AND STAKEHOLDER RECOMMENDATION   (15 points)
 SECTION 5 -- LIVE PRESENTATION   (15 points)
 ================================================================================
 
-5a. Clear problem/approach/result arc within the time limit ................ 6
+5a. Clear problem/approach/result arc within the time limit ................ 6  [PRESENTATION]
     Full: the talk states the open problem being attacked, the baseline, the
           method, and the headline result clearly enough that an audience
           member who hasn't read the report can follow it, within the
@@ -289,14 +295,14 @@ SECTION 5 -- LIVE PRESENTATION   (15 points)
     Partial: covers the material but runs significantly over/under time or
              skips one of the four elements (3).
 
-5b. Supporting visuals ....................................................... 4
+5b. Supporting visuals ....................................................... 4  [PRESENTATION]
     Full: slides/figures used in the talk are legible, labeled, and match
           what's in the written report (no numbers quoted live that
           contradict or aren't supported by the report).
     Partial: visuals present but hard to read live, or a live claim isn't
              backed by the report (2).
 
-5c. Handles questions ......................................................... 5
+5c. Handles questions ......................................................... 5  [PRESENTATION]
     Full: can explain and defend specific methodological choices (why this
           baseline, why this robustness check, why this metric) when asked,
           rather than restating the slide.
@@ -312,12 +318,44 @@ SECTION 6 -- BONUS   (up to +5 points, optional)
       more than one case study's worth of data/assets; or an explicit
       sensitivity analysis showing how the headline result changes as a key
       assumption (cost level, prior strength, calibration window) is varied.
+      [CODE]
   +2  Clear discussion of what would be needed to take the method from this
       project to something a real desk could actually deploy (monitoring,
       a kill-switch, retraining/recalibration cadence, or similar), grounded
-      in the project's own findings rather than generic boilerplate.
+      in the project's own findings rather than generic boilerplate. [REPORT]
 
   Partial bonus is allowed. There is no penalty for skipping this section.
+
+================================================================================
+GRADESCOPE BUCKET MAPPING
+================================================================================
+
+  Gradescope grades this submission as three separate items (Written Report,
+  Code, Presentation) rather than the five sections above. Sum the earned
+  points for each line item's bracketed tag to get the Gradescope score for
+  that bucket; the section point values themselves are unchanged.
+
+  WRITTEN REPORT bucket ....................................  ____ / 50
+    1a(4) + 1b(4) + 1c(4) + 1d(3)              Section 1, all items .... 15
+    2d(5)                                      Section 2 .............. 5
+    3b(8) + 3d(7)                              Section 3 .............. 15
+    4a(8) + 4b(7)                              Section 4, all items .... 15
+    Part A deductions: A3, A4, A5
+    Section 6 bonus: +2 item
+
+  CODE bucket ...............................................  ____ / 35
+    2a(5) + 2b(10) + 2c(5)                     Section 2 .............. 20
+    3a(5) + 3c(10)                             Section 3 .............. 15
+    Part A deductions: A1, A2, A6, A7
+    Section 6 bonus: +3 item
+
+  PRESENTATION bucket .......................................  ____ / 15
+    5a(6) + 5b(4) + 5c(5)                      Section 5, all items .... 15
+    (no Part A deductions or bonus apply to this bucket)
+
+  Part A's combined -15 cap and A1's hard caps still apply to the Subtotal
+  before it is split into these three buckets; don't apply the -15 cap
+  separately within each bucket.
 
 ================================================================================
 SCORE SUMMARY
