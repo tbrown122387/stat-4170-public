@@ -1,7 +1,6 @@
 ================================================================================
 FINAL PROJECT - GRADING RUBRIC
 Push a Case Study Past Where the Semester Left It
-DS 5005
 ================================================================================
 
 Total: 100 points, plus up to 5 bonus points (Section 6).

@@ -1,7 +1,6 @@
 ================================================================================
 CASE STUDY 4 - GRADING RUBRIC
 Pricing, Hedging, and Calibrating a Real Option
-DS 5005
 ================================================================================
 
 Total: 100 points, plus up to 5 bonus points (Section 8).

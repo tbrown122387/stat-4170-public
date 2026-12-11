@@ -1,7 +1,6 @@
 ================================================================================
 CASE STUDY 1 - GRADING RUBRIC
 Building a Mean-Variance Portfolio Pipeline
-DS 5005
 ================================================================================
 
 Total: 100 points, plus up to 5 bonus points (Section 6).
